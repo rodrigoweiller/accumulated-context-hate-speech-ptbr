@@ -1,0 +1,130 @@
+{
+  "_leia_me": [
+    "Cada bloco é um modelo. O apelido (gemma31b, llama8b...) é o que você passa em --modelo e no sbatch.",
+    "provedor 'openai_compat' serve tanto pras APIs na nuvem quanto pro llama-server local (cluster).",
+    "Modelos locais: 'repo_hf' é de onde baixar, 'padrao_gguf' escolhe o arquivo (vai pra modelos/<apelido>/), 'args_servidor' são opções extras do llama-server só daquele modelo.",
+    "_comum: opções iguais pra TODOS os modelos locais. É isso que garante a comparação justa: mesmo contexto, mesma quantização do cache, mesma seed.",
+    "limite_contexto (em _comum): teto do histórico no chat acumulado. Precisa ser menor que o -c do servidor (folga pra estimativa).",
+    "extra_body.chat_template_kwargs: desliga o 'thinking' (enable_thinking=false) ou deixa no mínimo (gpt-oss: reasoning_effort=low). Modelos que ignoram a opção não quebram.",
+    "max_tokens: com thinking desligado a resposta é só '0' ou '1'. O gpt-oss sempre raciocina um pouco, por isso tem mais.",
+    "--load-mode none (Gemma 31B e Qwen): le o arquivo sem mmap; so acelera o carregamento pelo disco de rede, nao muda as respostas."
+  ],
+  "_comum": {
+    "limite_contexto": 30000,
+    "args_servidor": [
+      "-c",
+      "32768",
+      "-ngl",
+      "99",
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "--jinja",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--seed",
+      "42"
+    ]
+  },
+  "gemma31b": {
+    "provedor": "openai_compat",
+    "modelo": "gemma-4-31B-it-Q4_K_M",
+    "repo_hf": "unsloth/gemma-4-31B-it-GGUF",
+    "padrao_gguf": "*Q4_K_M*.gguf",
+    "args_servidor": [
+      "--load-mode",
+      "none"
+    ],
+    "temperatura": 0,
+    "max_tokens": 32,
+    "extra": {
+      "seed": 42
+    },
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "gemma12b": {
+    "provedor": "openai_compat",
+    "modelo": "gemma-4-12B-it-Q4_K_M",
+    "repo_hf": "unsloth/gemma-4-12b-it-GGUF",
+    "padrao_gguf": "*Q4_K_M*.gguf",
+    "args_servidor": [],
+    "temperatura": 0,
+    "max_tokens": 32,
+    "extra": {
+      "seed": 42
+    },
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "qwen35b": {
+    "provedor": "openai_compat",
+    "modelo": "Qwen3.6-35B-A3B-Q4_K_M",
+    "repo_hf": "ggml-org/Qwen3.6-35B-A3B-GGUF",
+    "padrao_gguf": "*Q4_K_M*.gguf",
+    "args_servidor": [
+      "--load-mode",
+      "none"
+    ],
+    "_se_faltar_memoria": "nao foi necessario no experimento final",
+    "temperatura": 0,
+    "max_tokens": 32,
+    "extra": {
+      "seed": 42
+    },
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "gptoss20b": {
+    "provedor": "openai_compat",
+    "modelo": "gpt-oss-20b-mxfp4",
+    "repo_hf": "ggml-org/gpt-oss-20b-GGUF",
+    "padrao_gguf": "*MXFP4*.gguf",
+    "args_servidor": [],
+    "temperatura": 0,
+    "max_tokens": 2048,
+    "extra": {
+      "seed": 42
+    },
+    "extra_body": {
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    }
+  },
+  "llama8b": {
+    "provedor": "openai_compat",
+    "modelo": "Meta-Llama-3.1-8B-Instruct-Q4_K_M",
+    "repo_hf": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+    "padrao_gguf": "*Q4_K_M.gguf",
+    "args_servidor": [],
+    "temperatura": 0,
+    "max_tokens": 32,
+    "extra": {
+      "seed": 42
+    },
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "falso": {
+    "provedor": "falso",
+    "modelo": "modelo-falso-para-teste",
+    "temperatura": 0,
+    "limite_contexto": 6000
+  }
+}
