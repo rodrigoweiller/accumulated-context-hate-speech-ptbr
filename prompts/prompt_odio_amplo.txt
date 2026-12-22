@@ -1,0 +1,9 @@
+Classifique o texto abaixo quanto a discurso de ódio.
+
+Definição: discurso de ódio é qualquer texto que ataca, ofende, ridiculariza, estereotipa, desumaniza ou incita violência/discriminação contra uma pessoa ou grupo por causa de características como raça, etnia, religião, gênero, orientação sexual, origem, aparência, idade, classe social, deficiência ou posição política. Isso inclui ofensas sutis, piadas e generalizações negativas sobre esses grupos. Palavrões ou reclamações que NÃO atacam ninguém por essas características NÃO são discurso de ódio.
+
+Responda APENAS com um número:
+1 = discurso de ódio
+0 = não é discurso de ódio
+
+Texto: """{texto}"""
