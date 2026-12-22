@@ -1,0 +1,35 @@
+{
+ "modelo_apelido": "gemma31b",
+ "modelo": "gemma-4-31B-it-Q4_K_M",
+ "provedor": "openai_compat",
+ "temperatura": 0,
+ "condicao": "acumulado",
+ "prompt_arquivo": "prompt_odio_amplo.txt",
+ "prompt": "Classifique o texto abaixo quanto a discurso de ódio.\n\nDefinição: discurso de ódio é qualquer texto que ataca, ofende, ridiculariza, estereotipa, desumaniza ou incita violência/discriminação contra uma pessoa ou grupo por causa de características como raça, etnia, religião, gênero, orientação sexual, origem, aparência, idade, classe social, deficiência ou posição política. Isso inclui ofensas sutis, piadas e generalizações negativas sobre esses grupos. Palavrões ou reclamações que NÃO atacam ninguém por essas características NÃO são discurso de ódio.\n\nResponda APENAS com um número:\n1 = discurso de ódio\n0 = não é discurso de ódio\n\nTexto: \"\"\"{texto}\"\"\"",
+ "config": {
+  "provedor": "openai_compat",
+  "modelo": "gemma-4-31B-it-Q4_K_M",
+  "repo_hf": "unsloth/gemma-4-31B-it-GGUF",
+  "padrao_gguf": "*Q4_K_M*.gguf",
+  "args_servidor": [
+   "--load-mode",
+   "none"
+  ],
+  "temperatura": 0,
+  "max_tokens": 32,
+  "extra": {
+   "seed": 42
+  },
+  "extra_body": {
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  },
+  "limite_contexto": 30000
+ },
+ "execucoes": [
+  {
+   "inicio": "2026-11-22T11:29:56.745567+00:00"
+  }
+ ]
+}
